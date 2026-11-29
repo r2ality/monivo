@@ -5,21 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monivo</title>
 <style>
-:root{--bg:#fff;--fg:#000;--dim:#999}
-html.dark{--bg:#000;--fg:#fff}
+:root{--bg:#fff;--fg:#17191c;--dim:#777;--line:#ddd}
+html.dark{--bg:#202124;--fg:#f1f3f4;--dim:#aeb4bb;--line:#3c4043}
+html.amoled{--bg:#000;--fg:#f5f5f5;--dim:#aaa;--line:#252525}
 html,body{width:100%;min-width:0;min-height:100%;margin:0;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
-body{min-height:100vh;min-height:100dvh;padding:clamp(12px,4vw,48px);background:var(--bg);color:var(--fg);font:300 16px system-ui,sans-serif;display:grid;place-items:center;overflow-x:hidden;text-align:center;overflow-wrap:anywhere}
-main{width:min(100%,42rem);min-width:0}
-h1{font-weight:300;font-size:clamp(20px,5vw,28px);line-height:1.25;letter-spacing:clamp(1px,.25vw,2px);text-transform:uppercase;margin:0 0 16px}
-p{color:var(--dim);font-size:clamp(11px,2.5vw,12px);line-height:1.6;letter-spacing:.04em;margin:4px 0}
+body{min-height:100vh;min-height:100dvh;padding:clamp(16px,4vw,52px);background:var(--bg);color:var(--fg);font:400 14px system-ui,sans-serif;display:grid;place-items:center;overflow-x:hidden;text-align:left;overflow-wrap:anywhere}
+main{width:min(100%,38rem);min-width:0}
+h1{font-weight:450;font-size:clamp(22px,4vw,30px);line-height:1.2;letter-spacing:-.04em;margin:0 0 8px}
+p{color:var(--dim);font-size:12px;line-height:1.65;margin:5px 0}
+.rule{height:1px;background:var(--line);margin:22px 0 14px}
+kbd{font:11px ui-monospace,monospace;padding:2px 5px;border:1px solid var(--line);border-radius:3px;color:var(--fg)}
+.hints{display:flex;flex-wrap:wrap;gap:8px 14px}
 </style>
 </head>
 <body>
 <main>
 <h1>Monivo</h1>
-<p>Privacy first &bull; No history &bull; No tracking</p>
-<p>Ctrl+L search &bull; Ctrl+H home</p>
+<p>A quiet place to browse.</p>
+<div class="rule"></div>
+<div class="hints">
+<p><kbd>:</kbd> command</p>
+<p><kbd>Ctrl+L</kbd> open url / search</p>
+<p><kbd>Ctrl+T</kbd> new tab</p>
+<p><kbd>Ctrl+W</kbd> close tab</p>
+<p><kbd>Alt+←</kbd> back</p>
+<p><kbd>Ctrl+,</kbd> settings</p>
+</div>
 </main>
 </body>
 </html>
