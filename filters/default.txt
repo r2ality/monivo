@@ -1,5 +1,5 @@
 ! Monivo starter list: a small set of well-known ad and tracking hosts.
-! Same syntax as EasyList; add bigger lists via config.lua (see tools/update-lists.sh).
+! Same syntax as EasyList; add more list-file paths in the Privacy & Security settings.
 ||doubleclick.net^
 ||googlesyndication.com^
 ||googleadservices.com^
