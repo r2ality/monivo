@@ -85,3 +85,14 @@ The Nix package tracks the system WebKitGTK package from nixpkgs, so rebuild/upd
 ## Limits
 
 WebKitGTK does not support browser WebExtensions. Ad blocking is implemented with WebKit content rules; it is not a full uBlock Origin engine. NoScript modes are global rather than per-site. The settings dialog applies browser preferences without recompiling, but changes to C source code still require a rebuild.
+
+
+Inspirations and Credits
+
+[Sakihanii](https://github.com/sakihanii/monivo-browser) for making the original browser
+
+Qutebrowser for interface inspiration
+
+Dillo for lightweight design and philosophy
+
+Tor for security and privacy philosophy
