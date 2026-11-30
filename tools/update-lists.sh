@@ -1,6 +1,6 @@
 #!/bin/sh
 # Download popular filter lists into filters/ (EasyList/EasyPrivacy: GPLv3+ / CC BY-SA 3.0).
-# Then enable them in config.lua's adblock_lists and rebuild.
+# Then add their paths in the Monivo settings dialog and press Apply.
 set -e
 cd "$(dirname "$0")/../filters"
 fetch() { curl -fsSL "$1" -o "$2" && echo "updated filters/$2"; }
