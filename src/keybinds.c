@@ -17,7 +17,7 @@ typedef struct {
     KeybindAction action;
 } Keybind;
 
-static gboolean focus_address(void) { focus_entry(); return TRUE; }
+static gboolean focus_open_command(void) { focus_command(); return TRUE; }
 static gboolean go_home(void) { webkit_web_view_load_uri(view, HOME_URI); return TRUE; }
 static gboolean reload_page(void) { webkit_web_view_reload(view); return TRUE; }
 static gboolean new_tab(void) { tabs_add(TRUE, TRUE); return TRUE; }
@@ -37,7 +37,8 @@ static gboolean zoom_out(void)
     return TRUE;
 }
 static gboolean zoom_reset(void) { webkit_web_view_set_zoom_level(view, 1.0); return TRUE; }
-static gboolean toggle_noscript(void) { ns_toggle(); return TRUE; }
+static gboolean open_settings(void) { config_show_dialog(); return TRUE; }
+static gboolean open_command(void) { browser_command_prompt_open(); return TRUE; }
 static gboolean go_back(void) { webkit_web_view_go_back(view); return TRUE; }
 static gboolean go_forward(void) { webkit_web_view_go_forward(view); return TRUE; }
 
@@ -52,7 +53,8 @@ static gboolean go_forward(void) { webkit_web_view_go_forward(view); return TRUE
  * GTK reports the resulting key symbols as GDK_KEY_less / GDK_KEY_greater.
  */
 static const Keybind keybinds[] = {
-    BIND(GDK_KEY_l,       CTRL,          0,     focus_address),
+    BIND(GDK_KEY_l,       CTRL,          0,     focus_open_command),
+    BIND(GDK_KEY_colon,   0,             SHIFT, open_command),
     BIND(GDK_KEY_h,       CTRL,          0,     go_home),
     BIND(GDK_KEY_r,       CTRL,          0,     reload_page),
     BIND(GDK_KEY_t,       CTRL,          0,     new_tab),
@@ -65,7 +67,7 @@ static const Keybind keybinds[] = {
     BIND(GDK_KEY_equal,   CTRL,          0,     zoom_in),
     BIND(GDK_KEY_minus,   CTRL,          0,     zoom_out),
     BIND(GDK_KEY_0,       CTRL,          0,     zoom_reset),
-    BIND(GDK_KEY_j,       CTRL | SHIFT,  0,     toggle_noscript),
+    BIND(GDK_KEY_comma,   CTRL,          0,     open_settings),
     BIND(GDK_KEY_Left,    ALT,           0,     go_back),
     BIND(GDK_KEY_Right,   ALT,           0,     go_forward),
     BIND(GDK_KEY_F5,      0,             0,     reload_page),
@@ -78,6 +80,10 @@ static const Keybind keybinds[] = {
 
 gboolean keybinds_on_key(GtkWidget *widget, GdkEventKey *event, gpointer data)
 {
+    if (gdk_keyval_to_lower(event->keyval) == GDK_KEY_colon) {
+        GtkWidget *focus = gtk_window_get_focus(GTK_WINDOW(win));
+        if (focus && GTK_IS_EDITABLE(focus)) return FALSE;
+    }
     guint modifiers = event->state & gtk_accelerator_get_default_mod_mask();
     guint keyval = gdk_keyval_to_lower(event->keyval);
 
